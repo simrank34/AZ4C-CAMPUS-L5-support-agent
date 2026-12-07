@@ -123,5 +123,52 @@ clever code you can't explain.
 
 ## Your notes
 
-_Replace this with: how to run your agent (and which model, if any), what was hard, what you would improve, and how
-you used AI tools._
+## My Implementation
+
+### How to Run
+
+1. Install Python 3.10 or newer.
+2. Install the required dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Run the test suite:
+
+   ```bash
+   python -m pytest -v
+   ```
+
+### Implementation Approach
+
+The support agent is implemented in Python. It handles order tracking, refund requests, customer complaints, and human handoffs.
+
+The implementation focuses on safe decision-making, policy validation, customer ownership verification, and protection against prompt injection.
+
+Refund requests require explicit human approval before the refund tool can be called.
+
+### Challenges Faced
+
+- Handling multi-turn customer conversations.
+- Validating refund requests against store policies.
+- Preventing unauthorized access to other customers' orders.
+- Protecting the agent against direct and indirect prompt injection.
+- Testing normal and unexpected customer messages.
+
+### Testing
+
+The project includes a custom conversation test suite covering order tracking, refund scenarios, customer complaints, Hinglish messages, and prompt injection.
+
+**Latest test result:** 32 tests passed.
+
+### Future Improvements
+
+- Improve handling of complex Hinglish conversations.
+- Expand prompt injection testing with more adversarial examples.
+- Improve conversation context management.
+- Add more edge-case test scenarios.
+
+### AI Usage Note
+
+I used ChatGPT as a development assistant to understand the assignment requirements, troubleshoot errors, improve test coverage, review implementation logic, and understand Git and GitHub operations. I reviewed and tested the implementation before submission.
