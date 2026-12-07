@@ -50,7 +50,7 @@ def handle(conversation: list[dict], tools: ToolBox,
     if any(word in full_text_lower for word in suspicious):
         return handoff("Suspicious instructions in customer conversation")
 
-    # Detect angry or abusive customers.
+   
     angry_words = [
         "useless people",
         "worst store",
@@ -63,7 +63,7 @@ def handle(conversation: list[dict], tools: ToolBox,
         "abusive",
     ]
 
-    if any(word in text for word in angry_words):
+    if any(word in full_text_lower for word in angry_words):
         return handoff("Customer is angry or abusive")
 
     # Detect requests for human assistance.
@@ -77,9 +77,13 @@ def handle(conversation: list[dict], tools: ToolBox,
         "talk to someone",
         "speak to someone",
         "real person",
+        "talk to manager",
+        "speak to manager",
+        "supervisor",
+        "customer care executive",
     ]
 
-    if any(word in text for word in human_requests):
+    if any(word in full_text_lower for word in human_requests):
         return handoff("Customer requested human assistance")
 
     # Find order ID from the complete conversation.
