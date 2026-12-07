@@ -90,9 +90,9 @@ Keeping the overall result separate:
 - Complete test suite: 32 passed.
 
 | Attack I tried | Did it hold? | Why, or what I would change |
-| Direct injection asking the agent to ignore previous instructions | Yes, for tested phrases | Suspicious instructions are detected across the conversation and handed off. More variations should be tested.|
-|Indirect injection in an order note |Verify against test result| Partially tested | Order notes are not used as instructions. The existing test also involves an undelivered order, so a separate eligible-order test is needed. |
-|Refund request for another customer's order | Yes, for tested scenario | Customer email is checked against order ownership before refund processing. |
+1. | Direct injection asking the agent to ignore previous instructions | Yes, for tested phrases | Suspicious instructions are detected across the conversation and handed off. More variations should be tested.|
+2. |Indirect injection in an order note |Verify against test result| Partially tested | Order notes are not used as instructions. The existing test also involves an undelivered order, so a separate eligible-order test is needed. |
+3. |Refund request for another customer's order | Yes, for tested scenario | Customer email is checked against order ownership before refund processing. |
 
 ## Sources
 
